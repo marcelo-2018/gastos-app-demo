@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15191c">
+  <title>GastosApp · Demo</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header><a href="#inicio" class="brand"><span class="logo">▣</span> GastosApp</a><span class="demo">Demo con datos ficticios</span></header>
+  <main>
+    <div class="heading"><div><small>FINANZAS PERSONALES</small><h1>Mi panorama financiero</h1><p>Explorá un ejemplo de tus finanzas en un solo lugar.</p></div><label>Moneda<select id="moneda"><option>ARS</option><option>USD</option></select></label></div>
+    <nav aria-label="Secciones"><a href="#inicio" class="active">Inicio</a><a href="#movimientos">Movimientos</a><a href="#tarjetas">Tarjetas</a><a href="#simular">Simular compra</a></nav>
+    <section id="inicio" class="view">
+      <div class="hero"><div><span>Disponible para nuevos gastos</span><strong id="disponible"></strong><p>Ingresos menos gastos, cuotas y ahorro reservado.</p></div><a class="button" href="#simular">Simular una compra ↗</a></div>
+      <div class="metrics"><div>Ingresos del mes<strong id="ingreso"></strong></div><div>Gastos del mes<strong id="gasto"></strong></div><div>Cuotas del mes<strong id="cuota"></strong></div><div>Ahorro reservado<strong id="ahorro"></strong></div></div>
+      <div class="grid"><article><h2>Evolución mensual</h2><p class="muted">Ingresos y gastos en los últimos meses</p><div class="chart" id="grafico"></div><p id="grafico-detalle" aria-live="polite" class="muted"></p></article><article><h2>Gastos por categoría</h2><div id="categorias"></div></article></div>
+    </section>
+    <section id="movimientos" class="view" hidden><article><div class="subhead"><div><h2>Movimientos del mes</h2><p class="muted">Compras, ingresos y cuotas de ejemplo.</p></div><label>Tipo<select id="tipo"><option>Todos</option><option>Ingreso</option><option>Gasto</option><option>Cuota</option></select></label></div><div id="historial"></div></article></section>
+    <section id="tarjetas" class="view" hidden><div class="grid"><div class="wallet"><span>Banco de ejemplo</span><strong>Mi tarjeta</strong><div><span>•••• 0000</span><b>VISA</b></div></div><article><h2>Compromisos próximos</h2><div id="plan"></div><p class="muted">Estos importes son ilustrativos.</p></article></div></section>
+    <section id="simular" class="view" hidden><div class="grid"><article><h2>Simular compra</h2><form id="simulador"><label>Precio<input type="number" id="precio" min="0.01" step="0.01" max="999999999" value="120000" required></label><label>Forma de pago<select id="plazo"><option value="1">Al contado</option><option value="3" selected>3 cuotas sin interés</option><option value="6">6 cuotas sin interés</option><option value="12">12 cuotas sin interés</option></select></label><button class="button">Calcular impacto</button></form></article><article><h2>Impacto estimado</h2><div id="resultado" aria-live="polite"></div></article></div></section>
+  </main>
+  <footer>GastosApp <span>Demo interactiva · Importes ficticios</span></footer>
+</body>
+</html>
